@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package liveplatform.room.v1;
+
+option go_package = "example.com/liveplatform/kitex_gen/room";
+
+service RoomService {
+    rpc GetRoom(GetRoomRequest) returns (GetRoomResponse);
+}
+
+message GetRoomRequest {
+    int64 room_id = 1;
+}
+
+message GetRoomResponse {
+    int64 room_id = 1;
+    int64 anchor_id = 2;
+    string title = 3;
+    RoomStatus status = 4;
+}
+
+enum RoomStatus {
+    ROOM_STATUS_UNSPECIFIED = 0;
+    ROOM_STATUS_OFFLINE = 1;
+    ROOM_STATUS_LIVING = 2;
+}

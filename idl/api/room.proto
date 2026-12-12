@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package liveplatform.api.room.v1;
+
+option go_package = "example.com/liveplatform/app/gateway/biz/model/room_api";
+
+import "api.proto";
+
+service RoomAPI {
+
+    rpc GetRoom(GetRoomRequest) returns (GetRoomResponse) {
+        option (.api.get) = "/api/v1/rooms/:room_id";
+    }
+}
+
+message GetRoomRequest {
+    int64 room_id = 1 [(.api.path) = "room_id"];
+}
+
+message GetRoomResponse {
+    int64 room_id = 1;
+    int64 anchor_id = 2;
+    string title = 3;
+    int32 status = 4;
+}
