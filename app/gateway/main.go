@@ -4,15 +4,28 @@ package main
 
 import (
 	"log"
+	"os"
 
 	"example.com/liveplatform/app/gateway/biz/rpc"
+	"example.com/liveplatform/pkg/auth"
 	"github.com/cloudwego/hertz/pkg/app/server"
 )
 
 func main() {
+	if err := auth.InitJWT(
+		os.Getenv("JWT_SECRET"),
+	); err != nil {
+		log.Fatal(err)
+	}
+
 	if err := rpc.InitRoomClient(); err != nil {
 		log.Fatal(err)
 	}
+
+	if err := rpc.InitUserClient(); err != nil {
+		log.Fatal(err)
+	}
+
 	h := server.Default(
 		server.WithHostPorts("127.0.0.1:8080"),
 	)

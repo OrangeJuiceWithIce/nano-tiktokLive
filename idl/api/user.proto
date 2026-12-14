@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package liveplatform.api.user.v1;
+
+option go_package =
+    "example.com/liveplatform/app/gateway/biz/model/user_api";
+
+import "api.proto";
+
+service UserAPI {
+
+    rpc Register(RegisterRequest)
+        returns (RegisterResponse) {
+
+        option (.api.post) = "/api/v1/users/register";
+    }
+
+    rpc Login(LoginRequest)
+        returns (LoginResponse) {
+
+        option (.api.post) = "/api/v1/users/login";
+    }
+
+    rpc GetMe(GetMeRequest)
+        returns (GetMeResponse) {
+
+        option (.api.get) = "/api/v1/users/me";
+    }
+}
+
+message RegisterRequest {
+    string username = 1 [(.api.body) = "username"];
+    string password = 2 [(.api.body) = "password"];
+}
+
+message RegisterResponse {
+    int64 user_id = 1;
+}
+
+message LoginRequest {
+    string username = 1 [(.api.body) = "username"];
+    string password = 2 [(.api.body) = "password"];
+}
+
+message LoginResponse {
+    string access_token = 1;
+    string token_type = 2;
+    int64 expires_in = 3;
+}
+
+message GetMeRequest {}
+
+message GetMeResponse {
+    int64 user_id = 1;
+    string username = 2;
+}
